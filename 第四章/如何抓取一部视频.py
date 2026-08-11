@@ -40,7 +40,7 @@ resp.close()
 print('下载完毕')
 #wodegfdgd
 #解析m3u8文件
-n=1
+m=1
 with open('哲仁王后.m3u8',mode='rb') as f: #读取m3u8文件，下载视频
     for line in f:
         line = line.strip()  #先去掉空格，空白，换行符
@@ -48,9 +48,8 @@ with open('哲仁王后.m3u8',mode='rb') as f: #读取m3u8文件，下载视频
             continue
         #下载视频片段
         resp3 = requests.get(line,headers=headers,verify=False)
-        f = open(f'video/{n}.ts',mode='wb') #将下载的文件放到video文件夹中
+        f = open(f'video/{m}.ts',mode='wb') #将下载的文件放到video文件夹中
         f.write(resp3.content)
         f.close()
         resp3.close()
-        n+=1
-        print(n+1)
+        m+=1
